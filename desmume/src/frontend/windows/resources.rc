@@ -2036,6 +2036,7 @@ BEGIN
             MENUITEM "Blaze Black 2 Redux/Volt White 2 Redux", IDM_POKEMON_HTTP_EXPORT_PROFILE_BB2_VW2_REDUX
             MENUITEM "Volt White 2 Redux QoL",       IDM_POKEMON_HTTP_EXPORT_PROFILE_VW2_REDUX_QOL
         END
+        MENUITEM "Cycle In-Game Time (+6h)",       IDM_POKEMON_CYCLE_TIME
         POPUP "Set Gen 4 Time of Day"
         BEGIN
             MENUITEM "Auto",                         IDM_POKEMON_PLATINUM_TIME_AUTO
@@ -2555,6 +2556,7 @@ BEGIN
     ID_LABEL_HK80           "Copy Pokemon Export to Clipboard"
     ID_LABEL_HK81           "Toggle Display Party Ability Slots"
     ID_LABEL_HK82           "Toggle Spin in Place"
+    ID_LABEL_HK83           "Cycle In-Game Time (+6h)"
 END
 
 #endif    // English (United States) resources

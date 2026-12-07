@@ -2891,6 +2891,7 @@ static void UpdatePokemonHttpExportMenuState()
 	CheckMenuItem(mainMenu, IDM_POKEMON_HTTP_EXPORT_PROFILE_BB2_VW2_REDUX, MF_BYCOMMAND | ((selectedProfile == desmume_pokemon_http_export::EXPORT_GAME_POKEMON_BLAZE_BLACK2_VOLT_WHITE2_REDUX) ? MF_CHECKED : MF_UNCHECKED));
 	CheckMenuItem(mainMenu, IDM_POKEMON_HTTP_EXPORT_PROFILE_VW2_REDUX_QOL, MF_BYCOMMAND | ((selectedProfile == desmume_pokemon_http_export::EXPORT_GAME_POKEMON_VOLT_WHITE2_REDUX_QOL) ? MF_CHECKED : MF_UNCHECKED));
 	const desmume_pokemon_http_export::PlatinumTimeOverride timeOverride = desmume_pokemon_http_export::GetPlatinumTimeOverride();
+	DesEnableMenuItem(mainMenu, IDM_POKEMON_CYCLE_TIME, romloaded && movieMode == MOVIEMODE_INACTIVE);
 	CheckMenuItem(mainMenu, IDM_POKEMON_PLATINUM_TIME_AUTO, MF_BYCOMMAND | ((timeOverride == desmume_pokemon_http_export::PLATINUM_TIME_AUTO) ? MF_CHECKED : MF_UNCHECKED));
 	CheckMenuItem(mainMenu, IDM_POKEMON_PLATINUM_TIME_MORNING, MF_BYCOMMAND | ((timeOverride == desmume_pokemon_http_export::PLATINUM_TIME_MORNING) ? MF_CHECKED : MF_UNCHECKED));
 	CheckMenuItem(mainMenu, IDM_POKEMON_PLATINUM_TIME_DAY, MF_BYCOMMAND | ((timeOverride == desmume_pokemon_http_export::PLATINUM_TIME_DAY) ? MF_CHECKED : MF_UNCHECKED));
@@ -8349,6 +8350,17 @@ DOKEYDOWN:
 			return 0;
 		}
 
+		case IDM_POKEMON_CYCLE_TIME:
+		{
+			const int offset = desmume_pokemon_http_export::CyclePokemonTimeOffset();
+			if (offset > 0) {
+				driver->AddLine("In-game time +%d hours", offset);
+			} else if (offset == 0) {
+				driver->AddLine("In-game time restored");
+			}
+			return 0;
+		}
+
 		case IDM_POKEMON_PLATINUM_TIME_AUTO:
 		{
 			desmume_pokemon_http_export::SetPlatinumTimeOverride(desmume_pokemon_http_export::PLATINUM_TIME_AUTO);
@@ -9879,6 +9891,7 @@ void UpdateHotkeyAssignments()
 	UpdateHotkeyAssignment(CustomKeys.OpenPokemonPartyStatusEditor, IDM_POKEMON_PARTY_STATUS_EDITOR);
 	UpdateHotkeyAssignment(CustomKeys.TogglePokemonDisplayPartyAbilitySlots, IDM_POKEMON_MORE_SCRIPTS_DISPLAY_PARTY_ABILITY_SLOTS);
 	UpdateHotkeyAssignment(CustomKeys.TogglePokemonSpinInPlace, IDM_POKEMON_MORE_SCRIPTS_SPIN_IN_PLACE);
+	UpdateHotkeyAssignment(CustomKeys.CyclePokemonTime, IDM_POKEMON_CYCLE_TIME);
 
 	for(int i = 0; i < 10; i++)
 		UpdateHotkeyAssignment(CustomKeys.Save[i], IDM_STATE_SAVE_F10 + i);

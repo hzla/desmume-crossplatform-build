@@ -25,12 +25,14 @@
 #include "utils/datetime.h"
 
 extern int rtcHourOverride;
-extern int rtcForcedHour;
 
 DateTime rtcGetTime(void);
 void rtcGetTimeAsString(char *buffer);
 void rtcSetForcedHour(int hour);
 int rtcGetForcedHour(void);
+int rtcGetTimeOfDayOffset();
+int rtcCycleTimeOfDayOffset();
+void rtcResetTimeOfDayOffset();
 
 extern	void rtcInit();
 extern	u16 rtcRead();

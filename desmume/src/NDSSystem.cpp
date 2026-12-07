@@ -54,6 +54,7 @@
 #include "path.h"
 #include "pokemon_http_export.h"
 #include "pokemon_more_scripts.h"
+#include "rtc.h"
 #include "slot1.h"
 #include "slot2.h"
 #include "emufile.h"
@@ -619,6 +620,8 @@ bool GameInfo::loadROM(std::string fname, u32 type)
 
 void GameInfo::closeROM()
 {
+	rtcResetTimeOfDayOffset();
+
 	if (wifiHandler != NULL)
 		wifiHandler->CommStop();
 	

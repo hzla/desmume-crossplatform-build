@@ -295,6 +295,15 @@ void HK_TogglePokemonSpinInPlace(int, bool justPressed)
 	SendMessage(MainWindow->getHWnd(), WM_COMMAND, IDM_POKEMON_MORE_SCRIPTS_SPIN_IN_PLACE, 0);
 }
 
+static void HK_CyclePokemonTime(int, bool justPressed)
+{
+	if (!justPressed || !romloaded) {
+		return;
+	}
+
+	SendMessage(MainWindow->getHWnd(), WM_COMMAND, IDM_POKEMON_CYCLE_TIME, 0);
+}
+
 static void DoScreenshot(const wchar_t* fname)
 {
 	const NDSDisplayInfo &dispInfo = GPU->GetDisplayInfo();
@@ -1034,6 +1043,12 @@ void InitCustomKeys (SCustomKeys *keys)
 	keys->TogglePokemonSpinInPlace.name = STRW(ID_LABEL_HK82);
 	keys->TogglePokemonSpinInPlace.page = HOTKEY_PAGE_POKEMON;
 	keys->TogglePokemonSpinInPlace.key = NULL;
+
+	keys->CyclePokemonTime.handleKeyDown = HK_CyclePokemonTime;
+	keys->CyclePokemonTime.code = "CyclePokemonTime";
+	keys->CyclePokemonTime.name = STRW(ID_LABEL_HK83);
+	keys->CyclePokemonTime.page = HOTKEY_PAGE_POKEMON;
+	keys->CyclePokemonTime.key = NULL;
 
 	keys->NewLuaScript.handleKeyDown = HK_NewLuaScriptDown;
 	keys->NewLuaScript.code = "NewLuaScript";

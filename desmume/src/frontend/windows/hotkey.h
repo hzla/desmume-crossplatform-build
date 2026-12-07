@@ -109,6 +109,7 @@ struct SCustomKeys
 	SCustomKey OpenPokemonPartyStatusEditor;
 	SCustomKey TogglePokemonDisplayPartyAbilitySlots;
 	SCustomKey TogglePokemonSpinInPlace;
+	SCustomKey CyclePokemonTime;
 
 	SCustomKey NewLuaScript, CloseLuaScripts, MostRecentLuaScript;
 

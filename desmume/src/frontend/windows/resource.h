@@ -1066,6 +1066,7 @@
 #define IDM_POKEMON_HTTP_EXPORT_PROFILE_BB2_VW2_REDUX 40247
 #define IDM_LOADSTATE_WRITES_BACKUP_SAVE 40248
 #define IDM_POKEMON_HTTP_EXPORT_PROFILE_VW2_REDUX_QOL 40249
+#define IDM_POKEMON_CYCLE_TIME          40250
 #define IDM_POKEMON_PLATINUM_TIME_MENU 40188
 #define IDM_POKEMON_PLATINUM_TIME_AUTO 40189
 #define IDM_POKEMON_PLATINUM_TIME_MORNING 40190
@@ -1156,6 +1157,7 @@
 #define ID_LABEL_HK80                   4545
 #define ID_LABEL_HK81                   4546
 #define ID_LABEL_HK82                   4547
+#define ID_LABEL_HK83                   4548
 #define IDC_LABEL_UP                    50000
 #define IDC_LABEL_RIGHT                 50001
 #define IDC_LABEL_LEFT                  50002
@@ -1272,7 +1274,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        128
-#define _APS_NEXT_COMMAND_VALUE         40250
+#define _APS_NEXT_COMMAND_VALUE         40251
 #define _APS_NEXT_CONTROL_VALUE         1138
 #define _APS_NEXT_SYMED_VALUE           101
 #endif

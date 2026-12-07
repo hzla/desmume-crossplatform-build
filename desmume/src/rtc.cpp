@@ -22,6 +22,7 @@
 #include "rtc.h"
 #include "debug.h"
 #include "armcpu.h"
+#include <atomic>
 #include <string.h>
 #include "saves.h"
 #ifdef WIN32
@@ -30,7 +31,8 @@
 #include "movie.h"
 
 int rtcHourOverride = 0;
-int rtcForcedHour = -1;
+static std::atomic<int> rtcForcedHour(-1);
+static std::atomic<int> rtcTimeOfDayOffset(0);
 
 typedef struct
 {
@@ -99,11 +101,14 @@ DateTime rtcGetTime(void)
 {
 	if(movieMode == MOVIEMODE_INACTIVE) {
 		const DateTime baseTime = DateTime::get_Now().AddHours(rtcHourOverride);
-		if (rtcForcedHour >= 0 && rtcForcedHour <= 23) {
+		const int forcedHour = rtcGetForcedHour();
+		const int offset = rtcGetTimeOfDayOffset();
+		if (forcedHour >= 0 || offset != 0) {
+			const int hour = (forcedHour >= 0) ? forcedHour : baseTime.get_Hour();
 			return DateTime(baseTime.get_Year(),
 							baseTime.get_Month(),
 							baseTime.get_Day(),
-							rtcForcedHour,
+							(hour + offset) % 24,
 							baseTime.get_Minute(),
 							baseTime.get_Second());
 		}
@@ -127,17 +132,33 @@ DateTime rtcGetTime(void)
 
 void rtcSetForcedHour(int hour)
 {
-	if (hour < 0 || hour > 23) {
-		rtcForcedHour = -1;
-		return;
-	}
-
-	rtcForcedHour = hour;
+	rtcForcedHour.store((hour >= 0 && hour < 24) ? hour : -1, std::memory_order_relaxed);
 }
 
 int rtcGetForcedHour(void)
 {
-	return rtcForcedHour;
+	return rtcForcedHour.load(std::memory_order_relaxed);
+}
+
+int rtcGetTimeOfDayOffset()
+{
+	return rtcTimeOfDayOffset.load(std::memory_order_relaxed);
+}
+
+int rtcCycleTimeOfDayOffset()
+{
+	if (movieMode != MOVIEMODE_INACTIVE) {
+		return -1;
+	}
+
+	const int offset = (rtcGetTimeOfDayOffset() + 6) % 24;
+	rtcTimeOfDayOffset.store(offset, std::memory_order_relaxed);
+	return offset;
+}
+
+void rtcResetTimeOfDayOffset()
+{
+	rtcTimeOfDayOffset.store(0, std::memory_order_relaxed);
 }
 
 void rtcGetTimeAsString(char *buffer)

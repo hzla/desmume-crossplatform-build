@@ -387,6 +387,8 @@ ExportGameProfile GetSelectedProfile();
 bool IsSelectedProfilePlatinumVariant();
 void SetPlatinumTimeOverride(PlatinumTimeOverride mode);
 PlatinumTimeOverride GetPlatinumTimeOverride();
+// Returns the new offset in hours, or -1 when the shortcut is unavailable.
+int CyclePokemonTimeOffset();
 const char *GetProfileDisplayName(ExportGameProfile profile);
 const char *GetPlatinumTimeOverrideDisplayName(PlatinumTimeOverride mode);
 void SetHealthCheckEnabled(bool enabled);
@@ -9319,6 +9321,15 @@ public:
 		return _platinumTimeOverride;
 	}
 
+	int CyclePokemonTimeOffset()
+	{
+		std::lock_guard<std::mutex> lock(_mutex);
+		if (gameInfo.romsize == 0) {
+			return -1;
+		}
+		return rtcCycleTimeOfDayOffset();
+	}
+
 	void SetHealthCheckEnabled(bool enabled)
 	{
 		std::lock_guard<std::mutex> lock(_mutex);
@@ -9441,7 +9452,8 @@ public:
 		status.gameCode = GameCodeString();
 		status.selectedProfile = (profile != NULL) ? profile->displayName : "";
 		status.platinumTimeOverride = GetPlatinumTimeOverrideName(_platinumTimeOverride);
-		status.platinumTimeOverrideActive = IsGen4LikeProfile(_selectedProfile) && (GetPlatinumTimeOverrideHour(_platinumTimeOverride) >= 0);
+		status.platinumTimeOverrideActive = (rtcGetTimeOfDayOffset() != 0) ||
+			(IsGen4LikeProfile(_selectedProfile) && GetPlatinumTimeOverrideHour(_platinumTimeOverride) >= 0);
 		char rtcTimeBuffer[32] = {0};
 		rtcGetTimeAsString(rtcTimeBuffer);
 		status.effectiveGameTime.assign(rtcTimeBuffer);
@@ -9656,6 +9668,7 @@ private:
 		if (IsGen4LikeProfile(_selectedProfile)) {
 			forcedHour = GetPlatinumTimeOverrideHour(_platinumTimeOverride);
 		}
+		rtcResetTimeOfDayOffset();
 		rtcSetForcedHour(forcedHour);
 	}
 
@@ -11544,6 +11557,11 @@ void SetPlatinumTimeOverride(PlatinumTimeOverride mode)
 PlatinumTimeOverride GetPlatinumTimeOverride()
 {
 	return HttpExportBackend::Instance().GetPlatinumTimeOverride();
+}
+
+int CyclePokemonTimeOffset()
+{
+	return HttpExportBackend::Instance().CyclePokemonTimeOffset();
 }
 
 const char *GetProfileDisplayName(ExportGameProfile profile)

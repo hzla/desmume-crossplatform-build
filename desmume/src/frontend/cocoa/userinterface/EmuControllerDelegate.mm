@@ -5036,6 +5036,22 @@ static NSMenuItem *FindMenuItemByTag(NSMenu *menu, NSInteger tag)
 	[self openPokemonPartyStatusEditor:self];
 }
 
+- (void) cmdCyclePokemonTime:(const ClientCommandAttributes &)cmdAttr
+{
+	if (cmdAttr.input.state != ClientInputDeviceState_On || [self currentRom] == nil)
+	{
+		return;
+	}
+
+	const int offset = desmume_pokemon_http_export::CyclePokemonTimeOffset();
+	if (offset >= 0)
+	{
+		NSString *message = offset == 0 ? @"In-game time restored" :
+			[NSString stringWithFormat:@"In-game time +%d hours", offset];
+		[self setStatusText:message];
+	}
+}
+
 - (void) cmdCopyPokemonExportToClipboard:(const ClientCommandAttributes &)cmdAttr
 {
 	if ( (cmdAttr.input.state == ClientInputDeviceState_Off) || ([self currentRom] == nil) )

@@ -1101,6 +1101,7 @@ void HandleDeviceRemovalCallback(void *inContext, IOReturn inResult, void *inSen
 				   [NSImage imageNamed:@"Icon_DSButtonSelect_420x420"],				@"Copy Pokemon Export to Clipboard",
 				   [NSImage imageNamed:@"Icon_DSButtonSelect_420x420"],				@"Party/Box Editor",
 				   [NSImage imageNamed:@"Icon_DSButtonSelect_420x420"],				@"Party Status/HP Editor",
+				   [NSImage imageNamed:@"Icon_FrameJump_420x420"],					@"Cycle In-Game Time (+6h)",
 				   [NSImage imageNamed:@"Icon_DSButtonSelect_420x420"],				@"Touch",
 				   [NSImage imageNamed:@"Icon_VolumeMute_16x16"],					@"Mute/Unmute",
 				   nil];
@@ -1183,6 +1184,7 @@ void HandleDeviceRemovalCallback(void *inContext, IOReturn inResult, void *inSen
 	ClientCommandAttributes cmdCopyPokemonExportToClipboard		= NewCommandAttributesWithFunction("Copy Pokemon Export to Clipboard", &ClientCommandCopyPokemonExportToClipboard);
 	ClientCommandAttributes cmdOpenPokemonPartyEditor			= NewCommandAttributesWithFunction("Party/Box Editor", &ClientCommandOpenPokemonPartyEditor);
 	ClientCommandAttributes cmdOpenPokemonPartyStatusEditor		= NewCommandAttributesWithFunction("Party Status/HP Editor", &ClientCommandOpenPokemonPartyStatusEditor);
+	ClientCommandAttributes cmdCyclePokemonTime					= NewCommandAttributesWithFunction("Cycle In-Game Time (+6h)", &ClientCommandCyclePokemonTime);
 	ClientCommandAttributes cmdToggleMute						= NewCommandAttributesWithFunction("Mute/Unmute", &ClientCommandToggleMute);
 	ClientCommandAttributes cmdToggleGPUState					= NewCommandAttributesWithFunction("Enable/Disable GPU State", &ClientCommandToggleGPUState);
 	
@@ -1243,6 +1245,7 @@ void HandleDeviceRemovalCallback(void *inContext, IOReturn inResult, void *inSen
 	defaultCommandAttributes["Copy Pokemon Export to Clipboard"]	= cmdCopyPokemonExportToClipboard;
 	defaultCommandAttributes["Party/Box Editor"]				= cmdOpenPokemonPartyEditor;
 	defaultCommandAttributes["Party Status/HP Editor"]			= cmdOpenPokemonPartyStatusEditor;
+	defaultCommandAttributes["Cycle In-Game Time (+6h)"]			= cmdCyclePokemonTime;
 	defaultCommandAttributes["Mute/Unmute"]						= cmdToggleMute;
 	defaultCommandAttributes["Enable/Disable GPU State"]		= cmdToggleGPUState;
 	
@@ -2239,6 +2242,12 @@ void ClientCommandToggleCheats(const ClientCommandAttributes &cmdAttr, void *dis
 {
 	EmuControllerDelegate *emuControl = (EmuControllerDelegate *)dispatcherObject;
 	[emuControl cmdToggleCheats:cmdAttr];
+}
+
+void ClientCommandCyclePokemonTime(const ClientCommandAttributes &cmdAttr, void *dispatcherObject)
+{
+	EmuControllerDelegate *emuControl = (EmuControllerDelegate *)dispatcherObject;
+	[emuControl cmdCyclePokemonTime:cmdAttr];
 }
 
 void ClientCommandToggleExecutePause(const ClientCommandAttributes &cmdAttr, void *dispatcherObject)

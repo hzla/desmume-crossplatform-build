@@ -226,6 +226,7 @@ void ClientCommandHoldToggleSpeedScalar(const ClientCommandAttributes &cmdAttr, 
 void ClientCommandToggleSpeedLimiter(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
 void ClientCommandToggleAutoFrameSkip(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
 void ClientCommandToggleCheats(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
+void ClientCommandCyclePokemonTime(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
 void ClientCommandToggleExecutePause(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
 void ClientCommandCoreExecute(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);
 void ClientCommandCorePause(const ClientCommandAttributes &cmdAttr, void *dispatcherObject);

@@ -320,6 +320,7 @@ class AudioSampleBlockGenerator;
 - (void) cmdCopyPokemonExportToClipboard:(const ClientCommandAttributes &)cmdAttr;
 - (void) cmdOpenPokemonPartyEditor:(const ClientCommandAttributes &)cmdAttr;
 - (void) cmdOpenPokemonPartyStatusEditor:(const ClientCommandAttributes &)cmdAttr;
+- (void) cmdCyclePokemonTime:(const ClientCommandAttributes &)cmdAttr;
 - (void) cmdToggleMute:(const ClientCommandAttributes &)cmdAttr;
 - (void) cmdToggleGPUState:(const ClientCommandAttributes &)cmdAttr;
 

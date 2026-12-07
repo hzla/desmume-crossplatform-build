@@ -114,6 +114,15 @@
 	
 	MacInputDevicePropertiesEncoder *inputEncoder = [inputManager inputEncoder];
 	const ClientInputDeviceProperties inputProperty = inputEncoder->EncodeKeyboardInput((int32_t)[theEvent keyCode], (keyPressed) ? true : false);
+
+	if (keyPressed && [theEvent isARepeat])
+	{
+		const ClientCommandAttributes cmdAttr = [inputManager mappedCommandAttributesOfDeviceCode:inputProperty.deviceCode elementCode:inputProperty.elementCode];
+		if (cmdAttr.dispatchFunction == ClientCommandCyclePokemonTime)
+		{
+			return YES;
+		}
+	}
 	
 	if (keyPressed && [theEvent window] != nil)
 	{
